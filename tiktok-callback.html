@@ -15,6 +15,7 @@
 <p>This page does not send or store anything: the code stays in this browser. Paste it into the asen_weather_app setup window.</p>
 <script>
 var p = new URLSearchParams(location.search);
+if ((p.get("state") || "").indexOf("demo-") === 0) { location.replace("demo.html" + location.search); }
 var c = p.get("code"), e = p.get("error_description") || p.get("error");
 if (c) {
   document.getElementById("msg").textContent = "Authorization code (one-time):";
