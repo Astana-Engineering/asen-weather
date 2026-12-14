@@ -1,5 +1,286 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>asen_weather_app</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;color:#222}a{color:#0b57d0}</style></head><body><h1>asen_weather_app</h1>
-<p>asen_weather_app produces one short daily weather forecast video for Kazakhstan in the Kazakh language and publishes it to our own accounts (TikTok, YouTube, Instagram, Threads).</p>
-<p>The forecast combines several public weather models (Kazhydromet, MET Norway, ECMWF, NOAA GFS, ECCC GEM) and is corrected with a Kalman filter using public weather observations. Videos are generated automatically once a day.</p>
-<ul><li><a href="demo.html">Post to TikTok</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="privacy.html">Privacy Policy</a></li></ul>
-<p>Contact: <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>asen_weather_app — Kazakhstan Weather Forecast &amp; Creator Publishing</title>
+  <meta name="description" content="Live multi-model weather forecast dashboard for 12 cities across Kazakhstan with daily short-form weather video publishing tools for TikTok." />
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="apple-touch-icon" href="app_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="app_icon.png" alt="asen_weather_app logo" width="36" height="36" />
+        <span>asen_weather_app</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#forecast" class="active">Live Forecast</a>
+        <a href="#cities">Kazakhstan Cities</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="demo.html" class="nav-cta">Post to TikTok</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-brand">
+          <img class="hero-icon" src="app_icon.png" alt="asen_weather_app icon" width="56" height="56" />
+          <div>
+            <div style="font-size:13px;opacity:.85;font-weight:600;">Kazakhstan Weather Service</div>
+            <div style="font-size:20px;font-weight:800;">asen_weather_app</div>
+          </div>
+        </div>
+        <h1>Daily Weather Forecasts Across Kazakhstan &amp; Creator Video Publishing</h1>
+        <p>
+          Explore live conditions and 7-day forecasts across 12 major cities in Kazakhstan, calibrated from five global and regional meteorological models, and publish daily weather recap videos directly to your TikTok account.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#forecast">View 7-Day Forecast</a>
+          <a class="btn btn-outline" href="demo.html">Open TikTok Publisher</a>
+        </div>
+      </div>
+
+      <div class="hero-widget" id="hero-widget" aria-live="polite">
+        <div class="widget-top">
+          <div>
+            <div class="widget-city" id="hw-city">Astana</div>
+            <div class="widget-meta" id="hw-cond">Loading current conditions...</div>
+          </div>
+          <div class="widget-temp" id="hw-temp">--°</div>
+        </div>
+        <div class="widget-stats">
+          <div>Feels like<strong id="hw-feels">--°C</strong></div>
+          <div>Wind<strong id="hw-wind">-- km/h</strong></div>
+          <div>Humidity<strong id="hw-hum">--%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="forecast">
+      <div class="section-head">
+        <div>
+          <h2>7-Day City Forecast (<span id="selected-city-label">Astana</span>)</h2>
+          <div class="muted" id="forecast-updated">Asia/Almaty timezone (UTC+5)</div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;">
+          City:
+          <select class="city-select" id="city-select" aria-label="Select city"></select>
+        </label>
+      </div>
+      <div class="forecast-grid" id="forecast-grid"></div>
+    </section>
+
+    <section class="section" id="cities">
+      <div class="section-head">
+        <div>
+          <h2>All 12 Kazakhstan Cities</h2>
+          <div class="muted">Click any city to view its 7-day outlook above.</div>
+        </div>
+      </div>
+      <div class="cities-grid" id="cities-grid"></div>
+    </section>
+
+    <section class="section" id="methodology">
+      <div class="section-head">
+        <div>
+          <h2>Forecast Pipeline &amp; TikTok Integration</h2>
+          <div class="muted">How asen_weather_app builds accurate Kazakh-language forecasts and shares them with creators</div>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Multi-Model Ensemble + Kalman Calibration</h3>
+          <p>
+            Every forecast cycle blends surface temperature, precipitation, and wind predictions from five meteorological providers and adjusts systematic local bias against historical SYNOP/METAR station observations using a Kalman filter.
+          </p>
+          <div class="badge-list">
+            <span class="badge">Kazhydromet</span>
+            <span class="badge">MET Norway</span>
+            <span class="badge">ECMWF</span>
+            <span class="badge">NOAA GFS</span>
+            <span class="badge">ECCC GEM</span>
+            <span class="badge">Open-Meteo Live API</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Creator TikTok Publishing Workflow</h3>
+          <ol>
+            <li>Review the generated vertical 9:16 forecast video in the <a href="demo.html">Post to TikTok</a> workspace.</li>
+            <li>Sign in securely via TikTok Login Kit (<code>user.info.basic</code>, <code>video.publish</code>, <code>video.upload</code>).</li>
+            <li>Choose audience visibility, comment/duet/stitch permissions, and commercial content disclosures before publishing or saving to drafts.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>How often are forecasts updated?</h3>
+          <p>Live web readings refresh directly from Open-Meteo on page load, and scheduled daily forecast broadcast videos are compiled once per day for the upcoming 24-hour window in Kazakhstan (UTC+5).</p>
+        </div>
+        <div class="card">
+          <h3>How does asen_weather_app handle my TikTok data?</h3>
+          <p>We only request permissions needed to show your creator profile and upload the video you explicitly approve. You can disconnect anytime in TikTok Security Settings, and full details are available in the <a href="privacy.html">asen_weather_app Privacy Policy</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="app_icon.png" alt="asen_weather_app" width="28" height="28" />
+        <span>asen_weather_app</span>
+        <span class="muted" style="font-weight:400;">· Contact: <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="demo.html">Post to TikTok</a>
+        <a href="privacy.html">asen_weather_app Privacy Policy</a>
+        <a href="terms.html">asen_weather_app Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var CITIES = [
+        { id: "astana", name: "Astana", region: "Akmola", lat: 51.1694, lon: 71.4491 },
+        { id: "almaty", name: "Almaty", region: "Southeast", lat: 43.2389, lon: 76.8897 },
+        { id: "shymkent", name: "Shymkent", region: "South", lat: 42.3417, lon: 69.5901 },
+        { id: "karaganda", name: "Karaganda", region: "Central", lat: 49.8047, lon: 73.1094 },
+        { id: "aktobe", name: "Aktobe", region: "West", lat: 50.2839, lon: 57.1670 },
+        { id: "atyrau", name: "Atyrau", region: "Caspian", lat: 47.1164, lon: 51.8831 },
+        { id: "oskemen", name: "Oskemen", region: "East", lat: 49.9483, lon: 82.6285 },
+        { id: "pavlodar", name: "Pavlodar", region: "Northeast", lat: 52.2873, lon: 76.9674 },
+        { id: "kostanay", name: "Kostanay", region: "North", lat: 53.2198, lon: 63.6354 },
+        { id: "kyzylorda", name: "Kyzylorda", region: "South-Central", lat: 44.8488, lon: 65.4823 },
+        { id: "taraz", name: "Taraz", region: "Zhambyl", lat: 42.9000, lon: 71.3667 },
+        { id: "aktau", name: "Aktau", region: "Mangystau", lat: 43.6508, lon: 51.1601 }
+      ];
+
+      function wmoText(code) {
+        if (code === 0) return "Clear sky";
+        if (code === 1 || code === 2) return "Partly cloudy";
+        if (code === 3) return "Overcast";
+        if (code === 45 || code === 48) return "Fog";
+        if (code >= 51 && code <= 67) return "Rain / Drizzle";
+        if (code >= 71 && code <= 77) return "Snowfall";
+        if (code >= 80 && code <= 82) return "Rain showers";
+        if (code === 85 || code === 86) return "Snow showers";
+        if (code >= 95) return "Thunderstorm";
+        return "Cloudy";
+      }
+
+      function dayLabel(iso) {
+        var d = new Date(iso + "T12:00:00Z");
+        return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+      }
+
+      var dataById = {};
+      var selectedId = "astana";
+      var selEl = document.getElementById("city-select");
+      CITIES.forEach(function (c) {
+        var opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.name + " (" + c.region + ")";
+        selEl.appendChild(opt);
+      });
+
+      function renderSelected() {
+        var city = CITIES.find(function (c) { return c.id === selectedId; }) || CITIES[0];
+        var d = dataById[city.id];
+        selEl.value = city.id;
+        document.getElementById("selected-city-label").textContent = city.name;
+        document.getElementById("hw-city").textContent = city.name + ", Kazakhstan";
+
+        if (!d) return;
+        var cur = d.current;
+        document.getElementById("hw-temp").textContent = Math.round(cur.temperature_2m) + "°";
+        document.getElementById("hw-cond").textContent = wmoText(cur.weather_code);
+        document.getElementById("hw-feels").textContent = Math.round(cur.apparent_temperature) + "°C";
+        document.getElementById("hw-wind").textContent = Math.round(cur.wind_speed_10m) + " km/h";
+        document.getElementById("hw-hum").textContent = Math.round(cur.relative_humidity_2m) + "%";
+
+        var fg = document.getElementById("forecast-grid");
+        fg.innerHTML = "";
+        d.daily.time.forEach(function (t, i) {
+          var card = document.createElement("div");
+          card.className = "day-card";
+          card.innerHTML =
+            '<div class="day-name">' + dayLabel(t) + "</div>" +
+            '<div class="day-cond">' + wmoText(d.daily.weather_code[i]) + "</div>" +
+            '<div class="day-temps">' + Math.round(d.daily.temperature_2m_max[i]) + '°<span class="day-min">/ ' + Math.round(d.daily.temperature_2m_min[i]) + "°</span></div>";
+          fg.appendChild(card);
+        });
+
+        document.querySelectorAll(".city-card").forEach(function (btn) {
+          btn.classList.toggle("selected", btn.dataset.id === selectedId);
+        });
+      }
+
+      function renderCityCards() {
+        var grid = document.getElementById("cities-grid");
+        grid.innerHTML = "";
+        CITIES.forEach(function (c) {
+          var d = dataById[c.id];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "city-card" + (c.id === selectedId ? " selected" : "");
+          btn.dataset.id = c.id;
+          var temp = d ? Math.round(d.current.temperature_2m) + "°C" : "--";
+          var desc = d ? wmoText(d.current.weather_code) + " · Wind " + Math.round(d.current.wind_speed_10m) + " km/h" : c.region + " region";
+          btn.innerHTML =
+            '<div class="city-card-row"><span class="city-card-name">' + c.name + '</span><span class="city-card-temp">' + temp + "</span></div>" +
+            '<div class="city-card-sub">' + desc + "</div>";
+          btn.onclick = function () {
+            selectedId = c.id;
+            renderSelected();
+            document.getElementById("forecast").scrollIntoView({ behavior: "smooth", block: "start" });
+          };
+          grid.appendChild(btn);
+        });
+      }
+
+      selEl.onchange = function () {
+        selectedId = selEl.value;
+        renderSelected();
+      };
+
+      renderCityCards();
+
+      var lats = CITIES.map(function (c) { return c.lat; }).join(",");
+      var lons = CITIES.map(function (c) { return c.lon; }).join(",");
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lats + "&longitude=" + lons +
+        "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code" +
+        "&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Asia%2FAlmaty";
+
+      fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (list) {
+          var arr = Array.isArray(list) ? list : [list];
+          CITIES.forEach(function (c, i) { if (arr[i]) dataById[c.id] = arr[i]; });
+          document.getElementById("forecast-updated").textContent = "Live Open-Meteo data · Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " (UTC+5)";
+          renderCityCards();
+          renderSelected();
+        })
+        .catch(function () {
+          document.getElementById("hw-cond").textContent = "Weather feed temporarily unavailable";
+          document.getElementById("forecast-updated").textContent = "Could not load live forecast right now.";
+        });
+    })();
+  </script>
+</body>
+</html>

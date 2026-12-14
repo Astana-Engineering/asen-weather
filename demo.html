@@ -1,152 +1,203 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>asen_weather_app - Post to TikTok</title>
-<style>
-body{font-family:system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;line-height:1.5;color:#222}
-h1{margin-bottom:4px}.muted{color:#666;font-size:14px}
-.card{border:1px solid #ddd;border-radius:10px;padding:16px;margin:16px 0}
-button{padding:10px 18px;border-radius:8px;border:0;background:#fe2c55;color:#fff;font-size:15px;cursor:pointer}
-button.sec{background:#333}button:disabled{background:#bbb;cursor:not-allowed}
-.row{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-video{width:240px;border-radius:8px;background:#000}
-label{display:block;margin:8px 0}select,input[type=text],textarea{width:100%;padding:8px;box-sizing:border-box}
-.acct{display:flex;align-items:center;gap:10px}.acct img{width:40px;height:40px;border-radius:50%}
-.note{background:#f6f6f6;padding:10px;border-radius:8px;font-size:14px}.err{color:#c00}.ok{color:#080}
-.sub{margin-left:24px}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>asen_weather_app — Post to TikTok</title>
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="apple-touch-icon" href="app_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<h1>asen_weather_app</h1>
-<div class="muted">Daily weather forecast video for Kazakhstan. Post it to your TikTok account.</div>
-
-<div class="card" id="step-login">
-  <h3>1. Connect your TikTok account</h3>
-  <p>We use TikTok Login Kit. Requested permissions: <b>user.info.basic</b> (show your nickname and avatar),
-     <b>video.publish</b> (post the video to your profile), <b>video.upload</b> (send the video to your TikTok inbox as a draft).</p>
-  <button id="login">Continue with TikTok</button>
-  <p id="login-msg" class="err"></p>
-</div>
-
-<div class="card" id="step-post" hidden>
-  <h3>2. Review and post</h3>
-  <div class="acct"><img id="avatar" alt=""><div>Posting to <b id="nick"></b></div></div>
-  <div class="row" style="margin-top:12px">
-    <video id="preview" controls playsinline></video>
-    <div style="flex:1;min-width:260px">
-      <label>Caption<textarea id="title" rows="4">Қазақстан бойынша ауа райы</textarea></label>
-      <label>Who can view this video
-        <select id="privacy"><option value="" selected disabled>Select privacy</option></select></label>
-      <div><b>Allow users to</b></div>
-      <label><input type="checkbox" id="comment"> Comment</label>
-      <label><input type="checkbox" id="duet"> Duet</label>
-      <label><input type="checkbox" id="stitch"> Stitch</label>
-      <label><input type="checkbox" id="commercial"> Disclose video content (commercial content)</label>
-      <div class="sub" id="commercial-opts" hidden>
-        <label><input type="checkbox" id="yourbrand"> Your brand - you are promoting yourself or your own business</label>
-        <label><input type="checkbox" id="branded"> Branded content - you are promoting another brand or a third party</label>
-        <div class="muted" id="commercial-hint"></div>
-      </div>
-      <p class="note" id="consent"></p>
-      <button id="post" disabled>Post to TikTok</button>
-      <button id="draft" class="sec">Send to TikTok inbox as draft</button>
-      <p id="post-msg"></p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="app_icon.png" alt="asen_weather_app logo" width="36" height="36" />
+        <span>asen_weather_app</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Live Forecast</a>
+        <a href="index.html#methodology">Methodology</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="demo.html" class="active nav-cta">Post to TikTok</a>
+      </nav>
     </div>
-  </div>
-</div>
+  </header>
 
-<script>
-var API = "http://127.0.0.1:8765";
-var LABELS = {PUBLIC_TO_EVERYONE: "Everyone", MUTUAL_FOLLOW_FRIENDS: "Friends", FOLLOWER_OF_CREATOR: "Followers", SELF_ONLY: "Only me"};
-var MUSIC = '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank">Music Usage Confirmation</a>';
-var BRANDED = '<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank">Branded Content Policy</a>';
-var $ = function (id) { return document.getElementById(id); };
-var creator = {};
+  <main class="container doc-wrap">
+    <div class="doc-head">
+      <img class="doc-icon" src="app_icon.png" alt="asen_weather_app icon" width="54" height="54" />
+      <div>
+        <h1>asen_weather_app — Post to TikTok</h1>
+        <div class="muted">Daily weather forecast video for Kazakhstan. Connect TikTok, review details, and publish.</div>
+      </div>
+    </div>
 
-function api(path, body) {
-  return fetch(API + path, body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)})
-    .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
-}
+    <div class="card" id="step-login" style="margin-bottom:18px;">
+      <h3>1. Connect your TikTok account</h3>
+      <p>
+        Uses TikTok Login Kit. Requested scopes: <strong>user.info.basic</strong> (display your nickname and avatar),
+        <strong>video.publish</strong> (post the video to your profile), and <strong>video.upload</strong> (send the video to your TikTok inbox as a draft).
+      </p>
+      <button class="btn btn-tiktok" id="login" type="button">Continue with TikTok</button>
+      <p id="login-msg" class="err"></p>
+    </div>
 
-$("login").onclick = function () {
-  api("/config").then(function (c) {
-    var st = "demo-" + Math.random().toString(36).slice(2);
-    sessionStorage.setItem("tt_state", st);
-    location.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
-      client_key: c.client_key, scope: "user.info.basic,video.publish,video.upload", response_type: "code",
-      redirect_uri: c.redirect_uri, state: st});
-  }).catch(function () { $("login-msg").textContent = "The asen_weather_app helper is not running on this computer."; });
-};
+    <div class="card" id="step-post" hidden>
+      <h3>2. Review and post</h3>
+      <div class="acct">
+        <img id="avatar" alt="Creator avatar" />
+        <div>Posting to <strong id="nick"></strong></div>
+      </div>
+      <div class="row">
+        <video id="preview" controls playsinline></video>
+        <div style="flex:1;min-width:260px;">
+          <label class="field-label">
+            Caption
+            <textarea class="field-textarea" id="title" rows="4">Қазақстан бойынша ауа райы</textarea>
+          </label>
+          <label class="field-label">
+            Who can view this video
+            <select class="field-select" id="privacy">
+              <option value="" selected disabled>Select privacy</option>
+            </select>
+          </label>
+          <div style="font-size:14px;font-weight:600;margin-top:10px;">Allow users to</div>
+          <label class="check-line"><input type="checkbox" id="comment" /> Comment</label>
+          <label class="check-line"><input type="checkbox" id="duet" /> Duet</label>
+          <label class="check-line"><input type="checkbox" id="stitch" /> Stitch</label>
+          <label class="check-line"><input type="checkbox" id="commercial" /> Disclose video content (commercial content)</label>
+          <div class="sub" id="commercial-opts" hidden>
+            <label class="check-line"><input type="checkbox" id="yourbrand" /> Your brand — you are promoting yourself or your own business</label>
+            <label class="check-line"><input type="checkbox" id="branded" /> Branded content — you are promoting another brand or a third party</label>
+            <div class="muted" id="commercial-hint"></div>
+          </div>
+          <p class="note" id="consent"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-tiktok" id="post" type="button" disabled>Post to TikTok</button>
+            <button class="btn btn-dark" id="draft" type="button">Send to TikTok inbox as draft</button>
+          </div>
+          <p id="post-msg"></p>
+        </div>
+      </div>
+    </div>
+  </main>
 
-function consent() {
-  var branded = $("commercial").checked && $("branded").checked;
-  $("consent").innerHTML = "By posting, you agree to TikTok's " + (branded ? BRANDED + " and " : "") + MUSIC + ".";
-  var priv = $("privacy");
-  for (var i = 0; i < priv.options.length; i++) {
-    if (priv.options[i].value === "SELF_ONLY") priv.options[i].disabled = branded;  // брендированный контент не может быть приватным
-  }
-  if (branded && priv.value === "SELF_ONLY") priv.value = "";
-  var label = branded ? "Paid partnership" : $("commercial").checked && $("yourbrand").checked ? "Promotional content" : "";
-  $("commercial-hint").textContent = label ? "Your video will be labeled as \"" + label + "\"." : "";
-  var commercialOk = !$("commercial").checked || $("yourbrand").checked || $("branded").checked;
-  $("post").disabled = !priv.value || !commercialOk;
-  $("post").title = commercialOk ? "" : "You need to indicate if your content promotes yourself, a third party, or both.";
-}
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="app_icon.png" alt="asen_weather_app" width="28" height="28" />
+        <span>asen_weather_app</span>
+        <span class="muted" style="font-weight:400;">· Contact: <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">asen_weather_app Privacy Policy</a>
+        <a href="terms.html">asen_weather_app Terms of Service</a>
+      </div>
+    </div>
+  </footer>
 
-function showPost(d) {
-  creator = d.creator || {};
-  $("step-login").hidden = true; $("step-post").hidden = false;
-  $("nick").textContent = (creator.creator_nickname || d.user.display_name || "") + (creator.creator_username ? " (@" + creator.creator_username + ")" : "");
-  $("avatar").src = creator.creator_avatar_url || d.user.avatar_url || "";
-  (creator.privacy_level_options || []).forEach(function (o) {
-    var op = document.createElement("option"); op.value = o; op.textContent = LABELS[o] || o; $("privacy").appendChild(op);
-  });
-  [["comment", "comment_disabled"], ["duet", "duet_disabled"], ["stitch", "stitch_disabled"]].forEach(function (p) {
-    if (creator[p[1]]) { $(p[0]).disabled = true; $(p[0]).parentNode.title = "Disabled in your TikTok settings"; }
-  });
-  fetch(API + "/video").then(function (r) { return r.blob(); }).then(function (b) {
-    var v = $("preview"); v.src = URL.createObjectURL(b);
-    v.onloadedmetadata = function () {
-      var max = creator.max_video_post_duration_sec;
-      if (max && v.duration > max) { $("post-msg").innerHTML = '<span class="err">Video is longer than ' + max + ' s allowed for this account.</span>'; $("post").disabled = true; }
+  <script>
+    var API = "http://127.0.0.1:8765";
+    var LABELS = { PUBLIC_TO_EVERYONE: "Everyone", MUTUAL_FOLLOW_FRIENDS: "Friends", FOLLOWER_OF_CREATOR: "Followers", SELF_ONLY: "Only me" };
+    var MUSIC = '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>';
+    var BRANDED = '<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>';
+    var $ = function (id) { return document.getElementById(id); };
+    var creator = {};
+
+    function api(path, body) {
+      return fetch(API + path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+    }
+
+    $("login").onclick = function () {
+      api("/config").then(function (c) {
+        var st = "demo-" + Math.random().toString(36).slice(2);
+        sessionStorage.setItem("tt_state", st);
+        location.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
+          client_key: c.client_key, scope: "user.info.basic,video.publish,video.upload", response_type: "code",
+          redirect_uri: c.redirect_uri, state: st
+        });
+      }).catch(function () { $("login-msg").textContent = "The asen_weather_app local publisher helper is not running on this computer."; });
     };
-  });
-  consent();
-}
 
-["privacy", "commercial", "yourbrand", "branded"].forEach(function (id) { $(id).onchange = function () {
-  $("commercial-opts").hidden = !$("commercial").checked; consent(); }; });
+    function consent() {
+      var branded = $("commercial").checked && $("branded").checked;
+      $("consent").innerHTML = "By posting, you agree to TikTok's " + (branded ? BRANDED + " and " : "") + MUSIC + ".";
+      var priv = $("privacy");
+      for (var i = 0; i < priv.options.length; i++) {
+        if (priv.options[i].value === "SELF_ONLY") priv.options[i].disabled = branded;
+      }
+      if (branded && priv.value === "SELF_ONLY") priv.value = "";
+      var label = branded ? "Paid partnership" : $("commercial").checked && $("yourbrand").checked ? "Promotional content" : "";
+      $("commercial-hint").textContent = label ? "Your video will be labeled as \"" + label + "\"." : "";
+      var commercialOk = !$("commercial").checked || $("yourbrand").checked || $("branded").checked;
+      $("post").disabled = !priv.value || !commercialOk;
+      $("post").title = commercialOk ? "" : "You need to indicate if your content promotes yourself, a third party, or both.";
+    }
 
-$("post").onclick = function () {
-  var commercial = $("commercial").checked;
-  $("post").disabled = $("draft").disabled = true;
-  $("post-msg").textContent = "Uploading and posting...";
-  api("/post", {post_info: {title: $("title").value, privacy_level: $("privacy").value,
-    disable_comment: !$("comment").checked, disable_duet: !$("duet").checked, disable_stitch: !$("stitch").checked,
-    brand_organic_toggle: commercial && $("yourbrand").checked, brand_content_toggle: commercial && $("branded").checked}})
-    .then(function () { $("post-msg").innerHTML = '<span class="ok">Posted. It may take a few minutes for the video to process and appear on your profile.</span>'; })
-    .catch(function (e) { $("post-msg").innerHTML = '<span class="err">' + e.message + '</span>'; })
-    .then(function () { $("draft").disabled = false; consent(); });
-};
+    function showPost(d) {
+      creator = d.creator || {};
+      $("step-login").hidden = true; $("step-post").hidden = false;
+      $("nick").textContent = (creator.creator_nickname || d.user.display_name || "") + (creator.creator_username ? " (@" + creator.creator_username + ")" : "");
+      $("avatar").src = creator.creator_avatar_url || d.user.avatar_url || "app_icon.png";
+      (creator.privacy_level_options || []).forEach(function (o) {
+        var op = document.createElement("option"); op.value = o; op.textContent = LABELS[o] || o; $("privacy").appendChild(op);
+      });
+      [["comment", "comment_disabled"], ["duet", "duet_disabled"], ["stitch", "stitch_disabled"]].forEach(function (p) {
+        if (creator[p[1]]) { $(p[0]).disabled = true; $(p[0]).parentNode.title = "Disabled in your TikTok settings"; }
+      });
+      fetch(API + "/video").then(function (r) { return r.blob(); }).then(function (b) {
+        var v = $("preview"); v.src = URL.createObjectURL(b);
+        v.onloadedmetadata = function () {
+          var max = creator.max_video_post_duration_sec;
+          if (max && v.duration > max) { $("post-msg").innerHTML = '<span class="err">Video is longer than ' + max + ' s allowed for this account.</span>'; $("post").disabled = true; }
+        };
+      });
+      consent();
+    }
 
-$("draft").onclick = function () {
-  $("post").disabled = $("draft").disabled = true;
-  $("post-msg").textContent = "Uploading to your TikTok inbox...";
-  api("/draft", {}).then(function () {
-    $("post-msg").innerHTML = '<span class="ok">Sent. Open TikTok and check your inbox notification to edit and post the draft.</span>';
-  }).catch(function (e) { $("post-msg").innerHTML = '<span class="err">' + e.message + '</span>'; })
-    .then(function () { $("draft").disabled = false; consent(); });
-};
+    ["privacy", "commercial", "yourbrand", "branded"].forEach(function (id) {
+      $(id).onchange = function () {
+        $("commercial-opts").hidden = !$("commercial").checked;
+        consent();
+      };
+    });
 
-var q = new URLSearchParams(location.search);
-if (q.get("code")) {
-  history.replaceState(null, "", "demo.html");
-  if (q.get("state") !== sessionStorage.getItem("tt_state")) { $("login-msg").textContent = "Login state mismatch, try again."; }
-  else api("/exchange", {code: q.get("code")}).then(showPost).catch(function (e) { $("login-msg").textContent = "Login failed: " + e.message; });
-} else if (q.get("error")) { $("login-msg").textContent = "Login cancelled: " + (q.get("error_description") || q.get("error")); }
-</script>
+    $("post").onclick = function () {
+      var commercial = $("commercial").checked;
+      $("post").disabled = $("draft").disabled = true;
+      $("post-msg").textContent = "Uploading and posting...";
+      api("/post", {
+        post_info: {
+          title: $("title").value, privacy_level: $("privacy").value,
+          disable_comment: !$("comment").checked, disable_duet: !$("duet").checked, disable_stitch: !$("stitch").checked,
+          brand_organic_toggle: commercial && $("yourbrand").checked, brand_content_toggle: commercial && $("branded").checked
+        }
+      })
+        .then(function () { $("post-msg").innerHTML = '<span class="ok">Posted. It may take a few minutes for the video to process and appear on your profile.</span>'; })
+        .catch(function (e) { $("post-msg").innerHTML = '<span class="err">' + e.message + '</span>'; })
+        .then(function () { $("draft").disabled = false; consent(); });
+    };
+
+    $("draft").onclick = function () {
+      $("post").disabled = $("draft").disabled = true;
+      $("post-msg").textContent = "Uploading to your TikTok inbox...";
+      api("/draft", {}).then(function () {
+        $("post-msg").innerHTML = '<span class="ok">Sent. Open TikTok and check your inbox notification to edit and post the draft.</span>';
+      }).catch(function (e) { $("post-msg").innerHTML = '<span class="err">' + e.message + '</span>'; })
+        .then(function () { $("draft").disabled = false; consent(); });
+    };
+
+    var q = new URLSearchParams(location.search);
+    if (q.get("code")) {
+      history.replaceState(null, "", "demo.html");
+      if (q.get("state") !== sessionStorage.getItem("tt_state")) { $("login-msg").textContent = "Login state mismatch, try again."; }
+      else api("/exchange", { code: q.get("code") }).then(showPost).catch(function (e) { $("login-msg").textContent = "Login failed: " + e.message; });
+    } else if (q.get("error")) { $("login-msg").textContent = "Login cancelled: " + (q.get("error_description") || q.get("error")); }
+  </script>
 </body>
 </html>

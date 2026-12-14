@@ -1,10 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>asen_weather_app - Privacy Policy</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;color:#222}a{color:#0b57d0}</style></head><body><h1>Privacy Policy</h1><p>Last updated: 2026-11-02</p>
-<p>asen_weather_app is used only by its owner to upload weather videos to the owner's own TikTok account.</p>
-<ul>
-<li>TikTok data accessed: basic profile information of the owner's account (user.info.basic) and permission to publish videos to that account (video.publish).</li>
-<li>The access and refresh tokens are stored only in the owner's private environment (private CI secrets). No data of other TikTok users is collected.</li>
-<li>The app does not read, store or analyze any other user's content, and does not sell or share any data with third parties.</li>
-<li>Weather data comes from public sources (MET Norway, ECMWF, NOAA) and contains no personal data.</li>
-<li>Access can be revoked at any time in TikTok settings (Security and permissions, Manage app permissions).</li>
-</ul>
-<p>Contact: <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a></p><p><a href="index.html">Home</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>asen_weather_app Privacy Policy</title>
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="apple-touch-icon" href="app_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="app_icon.png" alt="asen_weather_app logo" width="36" height="36" />
+        <span>asen_weather_app</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Live Forecast</a>
+        <a href="index.html#methodology">Methodology</a>
+        <a href="demo.html">Post to TikTok</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container doc-wrap">
+    <div class="card">
+      <div class="doc-head">
+        <img class="doc-icon" src="app_icon.png" alt="asen_weather_app icon" width="54" height="54" />
+        <div>
+          <h1>asen_weather_app Privacy Policy</h1>
+          <div class="muted">Effective Date: November 2, 2026 · Last Updated: December 15, 2026</div>
+        </div>
+      </div>
+
+      <h2>1. Introduction and Scope</h2>
+      <p>
+        This Privacy Policy explains how <strong>asen_weather_app</strong> ("we", "our", or "the Service") accesses, uses, stores, and protects information when you browse our weather forecast web application or connect your TikTok account to review and publish forecast videos. By accessing or using asen_weather_app, you agree to the practices described in this Privacy Policy.
+      </p>
+
+      <h2>2. Information We Collect and Access</h2>
+      <p>We follow the principle of data minimization and only request permissions strictly required for weather forecast display and creator-initiated video publishing:</p>
+      <ul>
+        <li><strong>TikTok Account Profile Information (<code>user.info.basic</code>):</strong> When you explicitly sign in with TikTok Login Kit, we receive your TikTok display name, handle/username (when provided via creator query), and avatar URL so we can display which account is connected prior to publishing.</li>
+        <li><strong>TikTok Publishing &amp; Creator Settings (<code>video.publish</code>, <code>video.upload</code>):</strong> We query TikTok's creator settings endpoint to retrieve your permitted privacy options (such as <em>Everyone</em>, <em>Friends</em>, <em>Followers</em>, or <em>Only me</em>), interaction toggles (comments, duets, stitches), and maximum allowed video duration. We upload video files or drafts only when you explicitly click "Post to TikTok" or "Send to TikTok inbox as draft".</li>
+        <li><strong>User-Selected Publishing Inputs:</strong> Video caption text, audience visibility setting, interaction checkboxes, and commercial content disclosures selected by you in the publishing interface.</li>
+        <li><strong>Browser Session Data:</strong> A temporary random <code>state</code> parameter stored solely in browser <code>sessionStorage</code> during TikTok OAuth login to protect against Cross-Site Request Forgery (CSRF).</li>
+      </ul>
+
+      <h2>3. Information We Do Not Collect</h2>
+      <ul>
+        <li>We never ask for or store your TikTok password.</li>
+        <li>We do not read your private messages, followers list, liked videos, search history, or analytics unrelated to the video you publish.</li>
+        <li>We do not set advertising or cross-site tracking cookies, and we do not sell, rent, or trade personal data to third parties.</li>
+      </ul>
+
+      <h2>4. How We Use Information</h2>
+      <p>Information accessed through asen_weather_app is used solely to:</p>
+      <ul>
+        <li>Authenticate your TikTok session via official TikTok OAuth 2.0 endpoints.</li>
+        <li>Display your profile name and avatar in the publishing review screen to confirm the target account.</li>
+        <li>Enforce TikTok Content Posting API rules (permitted privacy levels, interaction restrictions, duration limits, and commercial disclosures).</li>
+        <li>Transmit your approved video file and metadata to TikTok either as a direct post or an inbox draft.</li>
+        <li>Diagnose upload or token refresh errors and maintain service security.</li>
+      </ul>
+
+      <h2>5. Data Storage, Security, and Retention</h2>
+      <ul>
+        <li><strong>OAuth Tokens:</strong> Access tokens and refresh tokens are encrypted at rest (Fernet symmetric encryption) and stored in access-controlled private environments or user-managed repository secrets solely to perform authorized uploads.</li>
+        <li><strong>Local Browser Processing:</strong> The OAuth callback page processes the temporary authorization code locally inside your browser without sending tracking telemetry to external analytics providers.</li>
+        <li><strong>Weather Data Requests:</strong> Requests to meteorological APIs (Open-Meteo, MET Norway, ECMWF, NOAA GFS, ECCC GEM, Kazhydromet) transmit only public city coordinates (latitude and longitude) and contain no personally identifiable information.</li>
+        <li><strong>Retention:</strong> Profile metadata shown in the web interface is kept only in active memory for the current session. OAuth tokens remain active only until you revoke app access or request deletion.</li>
+      </ul>
+
+      <h2>6. Third-Party Services</h2>
+      <p>
+        When you use TikTok publishing features, data is transmitted directly to TikTok APIs in accordance with the <a href="https://www.tiktok.com/legal/page/global/privacy-policy/en" target="_blank" rel="noopener">TikTok Privacy Policy</a> and <a href="https://www.tiktok.com/legal/page/global/terms-of-service/en" target="_blank" rel="noopener">TikTok Terms of Service</a>. Live web weather forecasts are retrieved from Open-Meteo's public weather API. We are not responsible for the independent privacy practices of external third-party platforms.
+      </p>
+
+      <h2>7. Your Rights, Access Revocation, and Data Deletion</h2>
+      <p>You maintain full control over your connected account and data:</p>
+      <ul>
+        <li><strong>Revoke TikTok Access Anytime:</strong> Open the TikTok app or web settings, go to <em>Settings and privacy → Security and permissions → Apps and services permissions</em>, select <strong>asen_weather_app</strong>, and choose <em>Remove access</em>.</li>
+        <li><strong>Request Deletion or Access:</strong> You may email us at <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a> to request deletion of any stored refresh tokens or account references, or to ask questions about your data. Verified deletion requests are processed within 7 business days.</li>
+      </ul>
+
+      <h2>8. Children's Privacy</h2>
+      <p>
+        asen_weather_app is not intended for children under the age of 13 (or the minimum digital consent age required in your jurisdiction), and we do not knowingly collect personal information from children.
+      </p>
+
+      <h2>9. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this asen_weather_app Privacy Policy from time to time to reflect operational, technical, or legal updates. The updated version will be posted on this page with a revised "Last Updated" date.
+      </p>
+
+      <h2>10. Contact Information</h2>
+      <p>
+        For privacy inquiries, data deletion requests, or support regarding <strong>asen_weather_app</strong>, please contact:<br />
+        Email: <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="app_icon.png" alt="asen_weather_app" width="28" height="28" />
+        <span>asen_weather_app</span>
+        <span class="muted" style="font-weight:400;">· Contact: <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="demo.html">Post to TikTok</a>
+        <a href="privacy.html">asen_weather_app Privacy Policy</a>
+        <a href="terms.html">asen_weather_app Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
