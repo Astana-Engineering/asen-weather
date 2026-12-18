@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>asen_weather_app — Creator Weather Studio &amp; TikTok Publisher</title>
+  <meta name="description" content="Create or upload Kazakhstan weather forecast videos and publish directly to your TikTok account with asen_weather_app." />
+  <link rel="icon" type="image/png" href="app_icon.png" />
+  <link rel="apple-touch-icon" href="app_icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="app_icon.png" alt="asen_weather_app logo" width="36" height="36" />
+        <span>asen_weather_app</span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Live Forecast</a>
+        <a href="index.html#cities">Kazakhstan Cities</a>
+        <a href="index.html#methodology">Methodology</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="publish.html" class="active nav-cta">Creator Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container doc-wrap">
+    <div class="doc-head">
+      <img class="doc-icon" src="app_icon.png" alt="asen_weather_app icon" width="54" height="54" />
+      <div>
+        <h1>asen_weather_app Creator Studio</h1>
+        <div class="muted">Generate or upload a weather forecast clip, connect your TikTok account, and publish.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h3>1. Choose or Generate a Forecast Video</h3>
+      <p class="muted" style="margin-top:0;">
+        Free public creator workspace: render a live 9:16 forecast card for any Kazakhstan city, use today's national weather broadcast, or upload your own weather clip.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
+        <button class="btn" id="btn-sample" type="button">Use Daily Kazakhstan Forecast</button>
+        <select class="city-select" id="gen-city" aria-label="City for video generator"></select>
+        <button class="btn btn-gold" id="btn-generate" type="button">Generate City Clip (5s)</button>
+        <label class="btn btn-dark" style="margin:0;">
+          Upload Video File
+          <input id="file-input" type="file" accept="video/mp4,video/webm,video/quicktime" hidden />
+        </label>
+      </div>
+      <div class="muted" id="video-status">Loading daily forecast broadcast preview...</div>
+    </div>
+
+    <div class="card" id="step-login" style="margin-bottom:18px;">
+      <h3>2. Connect Your TikTok Account</h3>
+      <p>
+        Sign in with TikTok Login Kit to publish directly or send a draft to your TikTok inbox.
+        Requested scopes: <strong>user.info.basic</strong> (display your profile name and avatar),
+        <strong>video.publish</strong> (direct post to your profile), and <strong>video.upload</strong> (send to TikTok inbox as draft).
+      </p>
+      <button class="btn btn-tiktok" id="login" type="button">Continue with TikTok</button>
+      <p id="login-msg" class="err"></p>
+    </div>
+
+    <div class="card" id="step-preview-only" style="margin-bottom:18px;">
+      <h3>Preview Selected Forecast Video</h3>
+      <div class="row">
+        <video id="preview-guest" controls playsinline></video>
+        <div style="flex:1;min-width:240px;">
+          <p class="muted" style="margin-top:0;">Connect your TikTok account in Step 2 above to configure audience privacy, interaction settings, commercial disclosures, and publish this video to your TikTok profile or drafts inbox.</p>
+          <div id="guest-meta" class="note">Ready: daily Kazakhstan forecast video.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="step-post" hidden>
+      <h3>3. Review Settings &amp; Publish to TikTok</h3>
+      <div class="acct" style="justify-content:space-between;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img id="avatar" alt="Creator avatar" />
+          <div>Posting as <strong id="nick"></strong></div>
+        </div>
+        <button class="btn btn-dark" id="btn-disconnect" type="button" style="padding:7px 12px;font-size:13px;">Disconnect</button>
+      </div>
+      <div class="row">
+        <video id="preview" controls playsinline></video>
+        <div style="flex:1;min-width:260px;">
+          <label class="field-label">
+            Caption
+            <textarea class="field-textarea" id="title" rows="4">Қазақстан бойынша ауа райы · Daily Kazakhstan Weather Forecast</textarea>
+          </label>
+          <label class="field-label">
+            Who can view this video
+            <select class="field-select" id="privacy">
+              <option value="" selected disabled>Select privacy</option>
+            </select>
+          </label>
+          <div style="font-size:14px;font-weight:600;margin-top:10px;">Allow users to</div>
+          <label class="check-line"><input type="checkbox" id="comment" /> Comment</label>
+          <label class="check-line"><input type="checkbox" id="duet" /> Duet</label>
+          <label class="check-line"><input type="checkbox" id="stitch" /> Stitch</label>
+          <label class="check-line"><input type="checkbox" id="commercial" /> Disclose video content (commercial content)</label>
+          <div class="sub" id="commercial-opts" hidden>
+            <label class="check-line"><input type="checkbox" id="yourbrand" /> Your brand — you are promoting yourself or your own business</label>
+            <label class="check-line"><input type="checkbox" id="branded" /> Branded content — you are promoting another brand or a third party</label>
+            <div class="muted" id="commercial-hint"></div>
+          </div>
+          <p class="note" id="consent"></p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-tiktok" id="post" type="button" disabled>Post to TikTok</button>
+            <button class="btn btn-dark" id="draft" type="button">Send to TikTok inbox as draft</button>
+          </div>
+          <p id="post-msg"></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="app_icon.png" alt="asen_weather_app" width="28" height="28" />
+        <span>asen_weather_app</span>
+        <span class="muted" style="font-weight:400;">· Contact: <a href="mailto:asenbaq0@gmail.com">asenbaq0@gmail.com</a></span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="publish.html">Creator Studio</a>
+        <a href="privacy.html">asen_weather_app Privacy Policy</a>
+        <a href="terms.html">asen_weather_app Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var API = "https://zjawopjzgsyhciyhprgq.supabase.co/functions/v1/weather-tiktok";
+    var LABELS = {
+      PUBLIC_TO_EVERYONE: "Everyone",
+      MUTUAL_FOLLOW_FRIENDS: "Friends",
+      FOLLOWER_OF_CREATOR: "Followers",
+      SELF_ONLY: "Only me"
+    };
+    var CITIES = [
+      { name: "Astana", lat: 51.1694, lon: 71.4491 },
+      { name: "Almaty", lat: 43.2389, lon: 76.8897 },
+      { name: "Shymkent", lat: 42.3417, lon: 69.5901 },
+      { name: "Karaganda", lat: 49.8047, lon: 73.1094 },
+      { name: "Aktobe", lat: 50.2839, lon: 57.1670 },
+      { name: "Atyrau", lat: 47.1164, lon: 51.8831 },
+      { name: "Oskemen", lat: 49.9483, lon: 82.6285 },
+      { name: "Aktau", lat: 43.6508, lon: 51.1601 }
+    ];
+    var MUSIC = '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>';
+    var BRANDED = '<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>';
+    var $ = function (id) { return document.getElementById(id); };
+
+    var creator = {};
+    var sessionToken = sessionStorage.getItem("wt_session") || "";
+    var activeBlob = null;
+    var activeMime = "video/mp4";
+    var activeObjectUrl = "";
+
+    CITIES.forEach(function (c, idx) {
+      var o = document.createElement("option");
+      o.value = String(idx);
+      o.textContent = c.name;
+      $("gen-city").appendChild(o);
+    });
+
+    function apiJson(path, body) {
+      return fetch(API + path, body === undefined ? {} : {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }).then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+          return j;
+        });
+      });
+    }
+
+    function setPreviewBlob(blob, label) {
+      activeBlob = blob;
+      activeMime = blob.type || "video/mp4";
+      if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+      activeObjectUrl = URL.createObjectURL(blob);
+      $("preview-guest").src = activeObjectUrl;
+      $("preview").src = activeObjectUrl;
+      var mb = (blob.size / (1024 * 1024)).toFixed(2);
+      $("video-status").textContent = label + " (" + mb + " MB)";
+      $("guest-meta").textContent = "Ready: " + label + " (" + mb + " MB).";
+      validateDuration();
+    }
+
+    function loadSampleForecast() {
+      $("video-status").textContent = "Loading daily Kazakhstan weather broadcast...";
+      return fetch("sample_forecast.mp4")
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.blob(); })
+        .then(function (b) {
+          setPreviewBlob(new Blob([b], { type: "video/mp4" }), "Daily Kazakhstan Forecast Broadcast");
+        })
+        .catch(function (e) {
+          $("video-status").textContent = "Could not load sample broadcast: " + e.message;
+        });
+    }
+
+    $("btn-sample").onclick = loadSampleForecast;
+
+    $("file-input").onchange = function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (!f) return;
+      setPreviewBlob(f, "Uploaded file: " + f.name);
+    };
+
+    $("btn-generate").onclick = function () {
+      var city = CITIES[Number($("gen-city").value) || 0];
+      if (!window.MediaRecorder) {
+        $("video-status").textContent = "In-browser video recording is not supported in this browser; please upload an MP4 or use the Daily Forecast.";
+        return;
+      }
+      $("btn-generate").disabled = true;
+      $("video-status").textContent = "Fetching live weather for " + city.name + " and rendering 5s clip...";
+      var url = "https://api.open-meteo.com/v1/forecast?latitude=" + city.lat + "&longitude=" + city.lon +
+        "&current=temperature_2m,apparent_temperature,wind_speed_10m,relative_humidity_2m&timezone=Asia%2FAlmaty";
+      fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (w) {
+          var cur = w.current || {};
+          var temp = Math.round(cur.temperature_2m || 0);
+          var feels = Math.round(cur.apparent_temperature || temp);
+          var wind = Math.round(cur.wind_speed_10m || 0);
+          var hum = Math.round(cur.relative_humidity_2m || 0);
+
+          var canvas = document.createElement("canvas");
+          canvas.width = 540;
+          canvas.height = 960;
+          var ctx = canvas.getContext("2d");
+          var mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8") ? "video/webm;codecs=vp8" : "video/webm";
+          var stream = canvas.captureStream(30);
+          var rec = new MediaRecorder(stream, { mimeType: mime });
+          var chunks = [];
+          rec.ondataavailable = function (ev) { if (ev.data && ev.data.size) chunks.push(ev.data); };
+          rec.onstop = function () {
+            var blob = new Blob(chunks, { type: "video/webm" });
+            setPreviewBlob(blob, city.name + " Live Weather Card (5s)");
+            $("title").value = city.name + " Weather Forecast: " + temp + "°C · asen_weather_app";
+            $("btn-generate").disabled = false;
+          };
+
+          var start = performance.now();
+          rec.start();
+          function draw(now) {
+            var t = Math.min(1, (now - start) / 4800);
+            var g = ctx.createLinearGradient(0, 0, 0, 960);
+            g.addColorStop(0, "#09234a");
+            g.addColorStop(1, "#18478c");
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, 540, 960);
+
+            ctx.fillStyle = "#ffd43b";
+            ctx.beginPath();
+            ctx.arc(270, 230 + Math.sin(t * Math.PI * 2) * 8, 62, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.textAlign = "center";
+            ctx.font = "bold 28px sans-serif";
+            ctx.fillText("asen_weather_app", 270, 95);
+            ctx.font = "bold 46px sans-serif";
+            ctx.fillText(city.name + ", KZ", 270, 395);
+            ctx.fillStyle = "#ffd43b";
+            ctx.font = "bold 104px sans-serif";
+            ctx.fillText(temp + "°C", 270, 520);
+            ctx.fillStyle = "#e6eef8";
+            ctx.font = "28px sans-serif";
+            ctx.fillText("Feels like " + feels + "°C · Wind " + wind + " km/h", 270, 610);
+            ctx.fillText("Humidity " + hum + "% · Live Open-Meteo", 270, 655);
+            ctx.fillStyle = "rgba(255,255,255,0.6)";
+            ctx.font = "22px sans-serif";
+            ctx.fillText("weather.mmo.kz", 270, 880);
+
+            if (now - start < 4800) requestAnimationFrame(draw);
+            else rec.stop();
+          }
+          requestAnimationFrame(draw);
+        })
+        .catch(function (err) {
+          $("video-status").textContent = "Failed to generate weather clip: " + err.message;
+          $("btn-generate").disabled = false;
+        });
+    };
+
+    function validateDuration() {
+      var v = $("preview");
+      v.onloadedmetadata = function () {
+        var max = creator.max_video_post_duration_sec;
+        if (max && v.duration > max) {
+          $("post-msg").innerHTML = '<span class="err">Video exceeds ' + max + 's limit allowed for this TikTok account.</span>';
+          $("post").disabled = true;
+        }
+      };
+    }
+
+    function consent() {
+      var branded = $("commercial").checked && $("branded").checked;
+      $("consent").innerHTML = "By posting, you agree to TikTok's " + (branded ? BRANDED + " and " : "") + MUSIC + ".";
+      var priv = $("privacy");
+      for (var i = 0; i < priv.options.length; i++) {
+        if (priv.options[i].value === "SELF_ONLY") priv.options[i].disabled = branded;
+      }
+      if (branded && priv.value === "SELF_ONLY") priv.value = "";
+      var label = branded ? "Paid partnership" : $("commercial").checked && $("yourbrand").checked ? "Promotional content" : "";
+      $("commercial-hint").textContent = label ? "Your video will be labeled as \"" + label + "\"." : "";
+      var commercialOk = !$("commercial").checked || $("yourbrand").checked || $("branded").checked;
+      $("post").disabled = !priv.value || !commercialOk || !activeBlob;
+      $("post").title = commercialOk ? "" : "Indicate whether your content promotes yourself, a third party, or both.";
+    }
+
+    function showPost(d) {
+      creator = d.creator || {};
+      sessionToken = d.session_token || sessionToken;
+      if (sessionToken) sessionStorage.setItem("wt_session", sessionToken);
+      sessionStorage.setItem("wt_profile", JSON.stringify({ user: d.user || {}, creator: creator }));
+
+      $("step-login").hidden = true;
+      $("step-preview-only").hidden = true;
+      $("step-post").hidden = false;
+      $("nick").textContent = (creator.creator_nickname || (d.user && d.user.display_name) || "TikTok Creator") +
+        (creator.creator_username ? " (@" + creator.creator_username + ")" : "");
+      $("avatar").src = creator.creator_avatar_url || (d.user && d.user.avatar_url) || "app_icon.png";
+
+      var priv = $("privacy");
+      priv.innerHTML = '<option value="" selected disabled>Select privacy</option>';
+      (creator.privacy_level_options || []).forEach(function (o) {
+        var op = document.createElement("option");
+        op.value = o;
+        op.textContent = LABELS[o] || o;
+        priv.appendChild(op);
+      });
+      [["comment", "comment_disabled"], ["duet", "duet_disabled"], ["stitch", "stitch_disabled"]].forEach(function (p) {
+        $(p[0]).disabled = Boolean(creator[p[1]]);
+        $(p[0]).parentNode.title = creator[p[1]] ? "Disabled in your TikTok settings" : "";
+      });
+      consent();
+      validateDuration();
+    }
+
+    $("btn-disconnect").onclick = function () {
+      sessionToken = "";
+      creator = {};
+      sessionStorage.removeItem("wt_session");
+      sessionStorage.removeItem("wt_profile");
+      $("step-post").hidden = true;
+      $("step-login").hidden = false;
+      $("step-preview-only").hidden = false;
+      $("post-msg").textContent = "";
+    };
+
+    $("login").onclick = function () {
+      $("login-msg").textContent = "";
+      $("login").disabled = true;
+      apiJson("/config").then(function (c) {
+        var st = "pub-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        sessionStorage.setItem("tt_state", st);
+        sessionStorage.setItem("tt_redirect", c.redirect_uri);
+        location.href = "https://www.tiktok.com/v2/auth/authorize/?" + new URLSearchParams({
+          client_key: c.client_key,
+          scope: "user.info.basic,video.publish,video.upload",
+          response_type: "code",
+          redirect_uri: c.redirect_uri,
+          state: st
+        });
+      }).catch(function (e) {
+        $("login").disabled = false;
+        $("login-msg").textContent = "Could not start TikTok login: " + e.message;
+      });
+    };
+
+    ["privacy", "commercial", "yourbrand", "branded"].forEach(function (id) {
+      $(id).onchange = function () {
+        $("commercial-opts").hidden = !$("commercial").checked;
+        consent();
+      };
+    });
+
+    async function runUpload(action, postInfo) {
+      if (!activeBlob || !sessionToken) return;
+      var size = activeBlob.size;
+      var chunkSize = size;
+      var count = 1;
+      if (size > 16 * 1024 * 1024) {
+        chunkSize = 10 * 1024 * 1024;
+        count = Math.floor(size / chunkSize);
+      }
+
+      $("post-msg").textContent = "Initializing upload with TikTok...";
+      var init = await apiJson("/post-init", {
+        session_token: sessionToken,
+        action: action,
+        video_size: size,
+        chunk_size: chunkSize,
+        total_chunk_count: count,
+        post_info: postInfo
+      });
+
+      for (var i = 0; i < count; i++) {
+        var start = i * chunkSize;
+        var end = i === count - 1 ? size - 1 : start + chunkSize - 1;
+        var slice = activeBlob.slice(start, end + 1);
+        $("post-msg").textContent = "Uploading video chunk " + (i + 1) + " / " + count + "...";
+        var upRes = await fetch(API + "/upload-chunk", {
+          method: "PUT",
+          headers: {
+            "X-Upload-Url": init.upload_url,
+            "Content-Range": "bytes " + start + "-" + end + "/" + size,
+            "Content-Type": activeMime.indexOf("webm") !== -1 ? "video/webm" : "video/mp4"
+          },
+          body: slice
+        });
+        if (!upRes.ok) {
+          var errJson = await upRes.json().catch(function () { return {}; });
+          throw new Error(errJson.error || ("Upload failed HTTP " + upRes.status));
+        }
+      }
+
+      $("post-msg").textContent = "Finalizing with TikTok...";
+      for (var p = 0; p < 18; p++) {
+        await new Promise(function (r) { setTimeout(r, 3000); });
+        var st = await apiJson("/status", { session_token: sessionToken, publish_id: init.publish_id });
+        if (st.status === "PUBLISH_COMPLETE") {
+          return "Posted. It may take a few minutes to appear on your TikTok profile.";
+        }
+        if (st.status === "SEND_TO_USER_INBOX") {
+          return "Sent to your TikTok inbox! Open TikTok app notifications to review and publish the draft.";
+        }
+        if (st.status === "FAILED") {
+          throw new Error(st.fail_reason || "TikTok processing failed");
+        }
+      }
+      return "Uploaded (publish_id: " + init.publish_id + "). Processing on TikTok.";
+    }
+
+    $("post").onclick = function () {
+      var commercial = $("commercial").checked;
+      $("post").disabled = $("draft").disabled = true;
+      runUpload("post", {
+        title: $("title").value,
+        privacy_level: $("privacy").value,
+        disable_comment: !$("comment").checked,
+        disable_duet: !$("duet").checked,
+        disable_stitch: !$("stitch").checked,
+        brand_organic_toggle: commercial && $("yourbrand").checked,
+        brand_content_toggle: commercial && $("branded").checked
+      })
+        .then(function (msg) { $("post-msg").innerHTML = '<span class="ok">' + msg + "</span>"; })
+        .catch(function (e) { $("post-msg").innerHTML = '<span class="err">' + e.message + "</span>"; })
+        .then(function () { $("draft").disabled = false; consent(); });
+    };
+
+    $("draft").onclick = function () {
+      $("post").disabled = $("draft").disabled = true;
+      runUpload("draft", {})
+        .then(function (msg) { $("post-msg").innerHTML = '<span class="ok">' + msg + "</span>"; })
+        .catch(function (e) { $("post-msg").innerHTML = '<span class="err">' + e.message + "</span>"; })
+        .then(function () { $("draft").disabled = false; consent(); });
+    };
+
+    loadSampleForecast();
+
+    var q = new URLSearchParams(location.search);
+    if (q.get("code")) {
+      history.replaceState(null, "", "publish.html");
+      if (q.get("state") !== sessionStorage.getItem("tt_state")) {
+        $("login-msg").textContent = "Login state mismatch, please try connecting again.";
+      } else {
+        $("login").disabled = true;
+        $("login-msg").className = "muted";
+        $("login-msg").textContent = "Completing TikTok authorization...";
+        apiJson("/exchange", {
+          code: q.get("code"),
+          redirect_uri: sessionStorage.getItem("tt_redirect") || "https://weather.mmo.kz/tiktok-callback.html"
+        })
+          .then(showPost)
+          .catch(function (e) {
+            $("login").disabled = false;
+            $("login-msg").className = "err";
+            $("login-msg").textContent = "TikTok login failed: " + e.message;
+          });
+      }
+    } else if (q.get("error")) {
+      $("login-msg").textContent = "Login cancelled: " + (q.get("error_description") || q.get("error"));
+    } else if (sessionToken) {
+      try {
+        var saved = JSON.parse(sessionStorage.getItem("wt_profile") || "null");
+        if (saved && saved.creator) showPost({ session_token: sessionToken, user: saved.user, creator: saved.creator });
+      } catch {}
+    }
+  </script>
+</body>
+</html>

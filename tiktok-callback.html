@@ -20,7 +20,7 @@
         <a href="index.html">Live Forecast</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
-        <a href="demo.html" class="nav-cta">Post to TikTok</a>
+        <a href="publish.html" class="nav-cta">Creator Studio</a>
       </nav>
     </div>
   </header>
@@ -58,8 +58,9 @@
 
   <script>
     var p = new URLSearchParams(location.search);
-    if ((p.get("state") || "").indexOf("demo-") === 0) {
-      location.replace("demo.html" + location.search);
+    var st = p.get("state") || "";
+    if (st.indexOf("pub-") === 0 || st.indexOf("demo-") === 0) {
+      location.replace("publish.html" + location.search);
     }
     var c = p.get("code");
     var e = p.get("error_description") || p.get("error");
